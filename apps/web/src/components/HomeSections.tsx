@@ -88,13 +88,10 @@ export default function HomeSections() {
                 <BrandLogo compact />
               </div>
               <div className="min-w-0">
-                <h1 className="font-display text-2xl font-bold tracking-tight text-[#F4F5FF] sm:text-[1.8rem]">
-                  Welcome to{' '}
-                  <span className="bg-gradient-to-r from-[#A18AFF] via-[#22D3EE] to-[#FFD65A] bg-clip-text text-transparent">
-                    Arcadex
-                  </span>
+                <h1 className="font-display text-2xl font-bold tracking-tight text-[#F4F5FF] sm:text-3xl">
+                  Welcome to <span className="text-[#9E86FF]">Arcadex</span>
                 </h1>
-                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#C2C6E0] sm:text-sm">
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#B8BCD6] sm:text-sm">
                   Tap in, play free, no downloads. New favorites waiting around every corner.
                 </p>
               </div>
