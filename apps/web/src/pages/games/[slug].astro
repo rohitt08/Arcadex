@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GameDetailClient from '@/components/GameDetailClient';
+import { catalogService } from '@arcadex/utilities';
+
+/**
+ * Static pre-rendering hook for future build-time published games.
+ * Starts empty during MVP foundation; dynamic client-published games route
+ * through /games/template/ via Astro dev middleware and public/_redirects.
+ */
+export function getStaticPaths() {
+  const published = catalogService.getGames({ status: 'published' });
+  return published.map((game) => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+
+const { slug } = Astro.params;
+const { game } = Astro.props;
+---
+
+<BaseLayout
+  title={game ? `${game.title} — Play on Arcadex` : 'Game — Arcadex'}
+  description={game?.shortDescription || 'Play HTML5 games directly in your browser on Arcadex.'}
+>
+  <GameDetailClient client:load initialSlug={slug} />
+</BaseLayout>

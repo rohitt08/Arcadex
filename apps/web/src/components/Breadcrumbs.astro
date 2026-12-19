@@ -1,0 +1,35 @@
+---
+import { ChevronRight, Home } from 'lucide-react';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-sm font-medium text-[#585B7A]">
+  <a href="/" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 hover:bg-[#EFEAFF] hover:text-[#5B3BE8]">
+    <Home className="h-3.5 w-3.5" />
+    <span>Home</span>
+  </a>
+  {items.map((item, idx) => (
+    <>
+      <ChevronRight className="h-3.5 w-3.5 text-[#B4B0CC]" aria-hidden="true" />
+      {item.href && idx < items.length - 1 ? (
+        <a href={item.href} class="rounded-lg px-1.5 py-0.5 hover:bg-[#EFEAFF] hover:text-[#5B3BE8]">
+          {item.label}
+        </a>
+      ) : (
+        <span class="px-1.5 py-0.5 font-bold text-[#20213A]" aria-current="page">
+          {item.label}
+        </span>
+      )}
+    </>
+  ))}
+</nav>

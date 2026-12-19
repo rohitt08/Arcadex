@@ -1,0 +1,78 @@
+---
+import '@/styles/global.css';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title = 'Arcadex — Play Original HTML5 Browser Games',
+  description = 'Discover and play fast, playful, zero-download HTML5 browser games across puzzle, arcade, racing, adventure, memory, strategy, sports, and casual genres.',
+  canonicalPath,
+  ogImage = '/favicon.svg',
+  noIndex = false,
+  hideFooter = false,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') || 'https://arcadex.example.com';
+const pathname = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = `${site}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7856FF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arcadex" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={fullOgImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#F8F7FF] text-[#20213A]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#7856FF] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      Skip to content
+    </a>
+
+    <Navbar client:load currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    {!hideFooter && <Footer />}
+  </body>
+</html>

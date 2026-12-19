@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="About Arcadex"
+  description="Learn about Arcadex — a fast, playful browser gaming platform built for original HTML5 games."
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'About' }]} />
+    <div class="ax-card p-7 sm:p-10 space-y-5">
+      <h1 class="font-display text-3xl font-bold text-[#20213A] sm:text-4xl">About Arcadex</h1>
+      <p class="text-base leading-relaxed text-[#585B7A]">
+        Arcadex is a modern online gaming portal engineered for instant, zero-download HTML5
+        games. Every game runs inside a sandboxed iframe to protect players while delivering smooth
+        performance across desktops, laptops, tablets, and mobile phones.
+      </p>
+      <p class="text-base leading-relaxed text-[#585B7A]">
+        This release is the MVP platform foundation. The catalogue intentionally starts empty so
+        original games can be crafted, uploaded, reviewed, and published cleanly through the Admin
+        Studio.
+      </p>
+      <div class="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
+        <div class="rounded-2xl bg-[#EFEAFF] p-4">
+          <p class="font-display text-lg font-bold text-[#5232D9]">Fast by Default</p>
+          <p class="mt-1 text-xs text-[#585B7A]">Static Astro shell with targeted React islands.</p>
+        </div>
+        <div class="rounded-2xl bg-[#FFF0E5] p-4">
+          <p class="font-display text-lg font-bold text-[#C95E19]">Sandboxed Safety</p>
+          <p class="mt-1 text-xs text-[#585B7A]">Strict iframe isolation and origin-checked SDK.</p>
+        </div>
+        <div class="rounded-2xl bg-[#E5F9F2] p-4">
+          <p class="font-display text-lg font-bold text-[#0E7452]">Built to Scale</p>
+          <p class="mt-1 text-xs text-[#585B7A]">Supabase PostgreSQL schema &amp; Cloudflare R2 ready.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

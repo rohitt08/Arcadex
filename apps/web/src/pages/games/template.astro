@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GameDetailClient from '@/components/GameDetailClient';
+---
+
+<BaseLayout
+  title="Game Player — Arcadex"
+  description="Play sandboxed HTML5 browser games directly on Arcadex with fullscreen support, instructions, and controls."
+  noIndex={true}
+>
+  <GameDetailClient client:load />
+</BaseLayout>

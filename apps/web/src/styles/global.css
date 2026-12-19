@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/src/tokens.css";
+
+@source "../../../../packages/ui/src";
+
+@theme {
+  --color-primary: #7856FF;
+  --color-primary-hover: #6542F5;
+  --color-primary-soft: #EFEAFF;
+  --color-secondary: #FF914D;
+  --color-secondary-soft: #FFF0E5;
+  --color-accent: #FFD65A;
+  --color-accent-soft: #FFF8DF;
+  --color-canvas: #F8F7FF;
+  --color-ink: #20213A;
+  --color-muted: #585B7A;
+  --color-line: #E5E1F7;
+  --font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--ax-bg);
+    color: var(--ax-text);
+    font-family: var(--ax-font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--ax-bg);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--ax-font-display);
+  }
+
+  ::selection {
+    background-color: #EFEAFF;
+    color: #5232D9;
+  }
+}
+
+.ax-grid-pattern {
+  background-image:
+    radial-gradient(rgba(120, 86, 255, 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.ax-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E1F7;
+  border-radius: 1.5rem;
+  box-shadow: var(--ax-shadow-card);
+}
+
+.ax-card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.ax-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #CFC8F0;
+  box-shadow: var(--ax-shadow-hover);
+}

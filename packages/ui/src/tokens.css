@@ -1,0 +1,42 @@
+/* Arcadex Reusable Design Tokens */
+:root {
+  --ax-primary: #7856FF;
+  --ax-primary-hover: #6542F5;
+  --ax-primary-deep: #5232D9;
+  --ax-primary-soft: #EFEAFF;
+  --ax-secondary: #FF914D;
+  --ax-secondary-hover: #F27B32;
+  --ax-secondary-soft: #FFF0E5;
+  --ax-accent: #FFD65A;
+  --ax-accent-deep: #E5B62B;
+  --ax-accent-soft: #FFF8DF;
+
+  --ax-bg: #F8F7FF;
+  --ax-surface: #FFFFFF;
+  --ax-surface-muted: #F2F0FC;
+  --ax-border: #E5E1F7;
+  --ax-border-strong: #CFC8F0;
+
+  --ax-text: #20213A;
+  --ax-text-muted: #585B7A;
+  --ax-text-subtle: #8386A3;
+
+  --ax-success: #18B47E;
+  --ax-success-soft: #E5F9F2;
+  --ax-danger: #EF4D6B;
+  --ax-danger-soft: #FEECEF;
+  --ax-info: #2F9BFF;
+  --ax-info-soft: #E8F4FF;
+
+  --ax-radius-sm: 0.75rem;
+  --ax-radius-md: 1rem;
+  --ax-radius-lg: 1.5rem;
+  --ax-radius-xl: 2rem;
+
+  --ax-shadow-card: 0 8px 24px -10px rgba(32, 33, 58, 0.1), 0 2px 6px -2px rgba(120, 86, 255, 0.06);
+  --ax-shadow-hover: 0 18px 36px -14px rgba(120, 86, 255, 0.24), 0 4px 12px -4px rgba(32, 33, 58, 0.08);
+  --ax-shadow-pop: 0 12px 32px -12px rgba(32, 33, 58, 0.18);
+
+  --ax-font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --ax-font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}

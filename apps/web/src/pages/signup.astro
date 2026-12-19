@@ -1,0 +1,8 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AuthForm from '@/components/AuthForm';
+---
+
+<BaseLayout title="Create Account — Arcadex" description="Create your free Arcadex player account." noIndex={true}>
+  <AuthForm client:load mode="signup" />
+</BaseLayout>

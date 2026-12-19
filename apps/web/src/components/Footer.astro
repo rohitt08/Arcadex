@@ -1,0 +1,92 @@
+---
+import BrandLogo from './BrandLogo';
+const year = new Date().getFullYear();
+
+const platformLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'All Games', href: '/games' },
+  { label: 'Categories', href: '/categories' },
+  { label: 'New Games', href: '/new-games' },
+  { label: 'Popular Games', href: '/popular-games' },
+];
+
+const accountLinks = [
+  { label: 'Player Profile', href: '/profile' },
+  { label: 'Sign In', href: '/login' },
+  { label: 'Create Account', href: '/signup' },
+  { label: 'Admin Dashboard', href: '/admin' },
+  { label: 'Game Page Preview', href: '/games/template' },
+];
+
+const legalLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms of Service', href: '/terms' },
+  { label: 'Copyright', href: '/copyright' },
+];
+---
+
+<footer class="mt-20 border-t border-[#E5E1F7] bg-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-4">
+        <a href="/" class="inline-block">
+          <BrandLogo />
+        </a>
+        <p class="max-w-xs text-sm leading-relaxed text-[#585B7A]">
+          A modern, playful browser gaming portal built for fast, zero-download HTML5 games.
+          MVP foundation ready for publishing original titles.
+        </p>
+        <div class="inline-flex items-center gap-2 rounded-full bg-[#EFEAFF] px-3 py-1 text-xs font-bold text-[#5B3BE8]">
+          <span class="h-2 w-2 rounded-full bg-[#18B47E]"></span>
+          Platform Ready — Catalogue Empty
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold text-[#20213A]">Discover</h3>
+        <ul class="mt-3 space-y-2">
+          {platformLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-[#585B7A] transition-colors hover:text-[#7856FF]">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold text-[#20213A]">Account & Tools</h3>
+        <ul class="mt-3 space-y-2">
+          {accountLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-[#585B7A] transition-colors hover:text-[#7856FF]">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-display text-sm font-bold text-[#20213A]">Company & Legal</h3>
+        <ul class="mt-3 space-y-2">
+          {legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-[#585B7A] transition-colors hover:text-[#7856FF]">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#F0EDFB] pt-6 text-xs text-[#8386A3] sm:flex-row">
+      <p>© {year} Arcadex. All rights reserved.</p>
+      <p>Sandboxed HTML5 architecture · Powered by Astro, React &amp; Supabase</p>
+    </div>
+  </div>
+</footer>

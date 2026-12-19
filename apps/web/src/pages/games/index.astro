@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CatalogBrowser from '@/components/CatalogBrowser';
+---
+
+<BaseLayout
+  title="All Games — Arcadex"
+  description="Search, filter, and sort every published HTML5 browser game on Arcadex."
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'All Games' }]} />
+    <header class="mb-8">
+      <h1 class="font-display text-3xl font-bold tracking-tight text-[#20213A] sm:text-4xl">
+        All Games
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-[#585B7A] sm:text-base">
+        Search by title or tag, filter by genre, and sort by newest releases or popularity.
+      </p>
+    </header>
+    <CatalogBrowser client:load />
+  </div>
+</BaseLayout>

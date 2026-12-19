@@ -1,0 +1,23 @@
+{
+  "name": "arcadex-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Arcadex — modern HTML5 browser gaming platform MVP foundation",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@arcadex/web",
+    "build": "npm run build --workspace=@arcadex/web",
+    "build:api": "npm run build --workspace=@arcadex/api",
+    "preview": "npm run preview --workspace=@arcadex/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=@arcadex/api",
+    "test:sdk": "node --test packages/game-sdk/src/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

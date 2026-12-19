@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CatalogBrowser from '@/components/CatalogBrowser';
+---
+
+<BaseLayout
+  title="New Games — Arcadex"
+  description="Browse the latest HTML5 browser games published on Arcadex."
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'New Games' }]} />
+    <header class="mb-8">
+      <h1 class="font-display text-3xl font-bold tracking-tight text-[#20213A] sm:text-4xl">
+        New Games
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-[#585B7A] sm:text-base">
+        Freshly published releases sorted from newest to oldest.
+      </p>
+    </header>
+    <CatalogBrowser
+      client:load
+      initialSort="newest"
+      emptyTitle="No new releases yet"
+      emptyDescription="Freshly published HTML5 titles will appear at the top of this feed automatically."
+    />
+  </div>
+</BaseLayout>

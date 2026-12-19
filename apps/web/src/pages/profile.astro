@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProfileDashboard from '@/components/ProfileDashboard';
+---
+
+<BaseLayout
+  title="Player Profile — Arcadex"
+  description="View your Arcadex player profile, saved favourites, recently played games, and achievements."
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Profile' }]} />
+    <ProfileDashboard client:load />
+  </div>
+</BaseLayout>

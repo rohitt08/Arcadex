@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdminApp from '@/components/admin/AdminApp';
+---
+
+<BaseLayout
+  title="Admin Studio — Arcadex"
+  description="Manage games, categories, analytics, and advertising settings."
+  noIndex={true}
+  hideFooter={true}
+>
+  <AdminApp client:load />
+</BaseLayout>

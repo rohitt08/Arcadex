@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CatalogBrowser from '@/components/CatalogBrowser';
+---
+
+<BaseLayout
+  title="Popular Games — Arcadex"
+  description="Discover the most-played and most-favourited HTML5 browser games on Arcadex."
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Popular Games' }]} />
+    <header class="mb-8">
+      <h1 class="font-display text-3xl font-bold tracking-tight text-[#20213A] sm:text-4xl">
+        Popular Games
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-[#585B7A] sm:text-base">
+        Ranked automatically by play count and player favourites.
+      </p>
+    </header>
+    <CatalogBrowser
+      client:load
+      initialSort="popular"
+      emptyTitle="Popularity rankings are warming up"
+      emptyDescription="Once players launch and favourite published titles, top games will climb this chart."
+    />
+  </div>
+</BaseLayout>

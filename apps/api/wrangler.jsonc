@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "arcadex-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-15",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "ALLOWED_ORIGINS": "http://localhost:4321,https://arcadex.example.com"
+  }
+  // Future R2 binding (uncomment after creating bucket via `wrangler r2 bucket create arcadex-games`):
+  // "r2_buckets": [
+  //   {
+  //     "binding": "GAME_ASSETS",
+  //     "bucket_name": "arcadex-games"
+  //   }
+  // ]
+}

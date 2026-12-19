@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+---
+
+<BaseLayout title="Contact — Arcadex" description="Get in touch with the Arcadex team.">
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={[{ label: 'Contact' }]} />
+    <div class="ax-card p-7 sm:p-10 space-y-5">
+      <h1 class="font-display text-3xl font-bold text-[#20213A] sm:text-4xl">Contact Us</h1>
+      <p class="text-sm leading-relaxed text-[#585B7A] sm:text-base">
+        Questions about Arcadex, game publishing, privacy, or copyright notices? Replace the
+        placeholder contact address below with your official inbox before launch.
+      </p>
+      <div class="rounded-2xl border border-[#F3E2A2] bg-[#FFF8DF] p-4 text-xs font-medium text-[#6B5003]">
+        <strong>Pre-launch note:</strong> Connect this contact page to a Cloudflare Worker email
+        handler or support inbox before publishing publicly.
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#8386A3]">General Inquiries</p>
+          <p class="mt-1 font-display text-lg font-bold text-[#7856FF]">hello@arcadex.example.com</p>
+        </div>
+        <div class="rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#8386A3]">Copyright / DMCA</p>
+          <p class="mt-1 font-display text-lg font-bold text-[#7856FF]">legal@arcadex.example.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
