@@ -69,24 +69,7 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ----------------------------------------------------------------------------
--- 2. admin_roles (RBAC for /admin dashboard and Worker API)
--- ----------------------------------------------------------------------------
-create table if not exists public.admin_roles (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null unique references auth.users(id) on delete cascade,
-  role text not null check (role in ('owner', 'admin', 'editor')),
-  created_at timestamptz not null default timezone('utc', now()),
-  updated_at timestamptz not null default timezone('utc', now())
-);
-
-create index if not exists idx_admin_roles_user_id on public.admin_roles (user_id);
-
-create trigger trg_admin_roles_updated_at
-  before update on public.admin_roles
-  for each row execute function public.set_updated_at();
-
--- ----------------------------------------------------------------------------
--- 3. categories
+-- 2. categories
 -- ----------------------------------------------------------------------------
 create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),
@@ -108,7 +91,7 @@ create trigger trg_categories_updated_at
   for each row execute function public.set_updated_at();
 
 -- ----------------------------------------------------------------------------
--- 4. games (starts empty; populated later via /admin)
+-- 3. games (starts empty; insert manually via SQL or Supabase Table Editor)
 -- ----------------------------------------------------------------------------
 create table if not exists public.games (
   id uuid primary key default gen_random_uuid(),

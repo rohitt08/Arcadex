@@ -1,6 +1,4 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, ShieldCheck, UserRound, X } from 'lucide-react';
+import { LogIn, Menu, UserRound } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import SearchBar from './SearchBar';
 
@@ -8,136 +6,52 @@ interface NavbarProps {
   currentPath: string;
 }
 
-const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'All Games', href: '/games' },
-  { label: 'Categories', href: '/categories' },
-  { label: 'New', href: '/new-games' },
-  { label: 'Popular', href: '/popular-games' },
-];
-
-function isActive(currentPath: string, href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
-}
-
-export default function Navbar({ currentPath }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export default function Navbar({ currentPath: _currentPath }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5E1F7]/90 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="/" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7856FF] rounded-2xl">
-          <BrandLogo />
-        </a>
-
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const active = isActive(currentPath, link.href);
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`rounded-xl px-3.5 py-2 text-sm font-bold transition-colors ${
-                  active
-                    ? 'bg-[#EFEAFF] text-[#5B3BE8]'
-                    : 'text-[#585B7A] hover:bg-[#F4F1FF] hover:text-[#20213A]'
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="hidden w-64 xl:w-72 md:block">
-          <SearchBar />
+    <header className="sticky top-0 z-40 h-16 border-b border-[#262A48] bg-[#131526]/98 pt-[env(safe-area-inset-top)]">
+      <div className="relative flex h-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5">
+        {/* Left: Sidebar Toggle + Logo */}
+        <div className="relative z-10 flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            data-sidebar-toggle="true"
+            aria-label="Toggle navigation sidebar"
+            aria-controls="ax-desktop-sidebar"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#D6D9EE] transition-colors hover:bg-[#232746] hover:text-white active:scale-95 cursor-pointer"
+          >
+            <Menu className="h-5 w-5 pointer-events-none" />
+          </button>
+          <a
+            href="/"
+            className="shrink-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E86FF]"
+          >
+            <BrandLogo />
+          </a>
         </div>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        {/* Search Bar: flex-centered on tablet (no overlap), dead-center on desktop */}
+        <div className="hidden flex-1 max-w-xs md:block lg:absolute lg:left-1/2 lg:w-full lg:max-w-md lg:-translate-x-1/2 xl:max-w-lg">
+          <SearchBar placeholder="Search games..." />
+        </div>
+
+        {/* Right: Log in + Profile */}
+        <div className="relative z-10 flex shrink-0 items-center gap-2.5">
           <a
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E1F7] bg-[#F8F7FF] px-3 py-2 text-xs font-bold text-[#585B7A] transition-colors hover:border-[#CFC8F0] hover:bg-[#EFEAFF] hover:text-[#5B3BE8]"
-            title="Admin Dashboard"
+            href="/login"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-[#343A63] bg-[#1C1F38] px-4 text-xs font-bold text-[#E6E8FA] transition-all hover:border-[#7856FF]/60 hover:bg-[#25294A] hover:text-white sm:inline-flex"
           >
-            <ShieldCheck className="h-4 w-4" />
-            <span className="hidden xl:inline">Admin</span>
+            <LogIn className="h-3.5 w-3.5 text-[#A991FF]" />
+            Log in
           </a>
           <a
             href="/profile"
-            className="inline-flex items-center gap-1.5 rounded-2xl border-b-[3px] border-[#5333DA] bg-[#7856FF] px-4 py-2 text-sm font-bold text-white transition-all hover:bg-[#6542F5] active:translate-y-0.5 active:border-b"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border-b-[3px] border-[#5333DA] bg-[#7856FF] px-4 text-xs font-bold text-white shadow-[0_6px_16px_-6px_rgba(120,86,255,0.7)] transition-all hover:bg-[#8769FF] active:translate-y-0.5 active:border-b"
           >
-            <UserRound className="h-4 w-4" />
-            Profile
+            <UserRound className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Profile</span>
           </a>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E1F7] bg-white text-[#20213A] lg:hidden cursor-pointer"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#E5E1F7] bg-white lg:hidden"
-          >
-            <div className="space-y-3 px-4 py-4">
-              <SearchBar />
-              <nav aria-label="Mobile" className="grid grid-cols-2 gap-2">
-                {NAV_LINKS.map((link) => {
-                  const active = isActive(currentPath, link.href);
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className={`rounded-xl px-3.5 py-2.5 text-sm font-bold ${
-                        active
-                          ? 'bg-[#EFEAFF] text-[#5B3BE8]'
-                          : 'bg-[#F8F7FF] text-[#20213A] hover:bg-[#EFEAFF]'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
-              </nav>
-              <div className="flex gap-2 pt-1">
-                <a
-                  href="/profile"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#7856FF] px-4 py-2.5 text-sm font-bold text-white"
-                >
-                  <UserRound className="h-4 w-4" />
-                  Profile
-                </a>
-                <a
-                  href="/login"
-                  className="inline-flex flex-1 items-center justify-center rounded-2xl border border-[#E5E1F7] bg-white px-4 py-2.5 text-sm font-bold text-[#20213A]"
-                >
-                  Sign In
-                </a>
-                <a
-                  href="/admin"
-                  className="inline-flex items-center justify-center rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] px-3.5 py-2.5 text-sm font-bold text-[#585B7A]"
-                  aria-label="Admin Dashboard"
-                >
-                  <ShieldCheck className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

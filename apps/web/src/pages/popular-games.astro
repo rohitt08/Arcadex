@@ -2,21 +2,27 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CatalogBrowser from '@/components/CatalogBrowser';
+import { Flame } from 'lucide-react';
 ---
 
 <BaseLayout
-  title="Popular Games — Arcadex"
+  title="Popular Games - Arcadex"
   description="Discover the most-played and most-favourited HTML5 browser games on Arcadex."
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
     <Breadcrumbs items={[{ label: 'Popular Games' }]} />
-    <header class="mb-8">
-      <h1 class="font-display text-3xl font-bold tracking-tight text-[#20213A] sm:text-4xl">
-        Popular Games
-      </h1>
-      <p class="mt-2 max-w-2xl text-sm text-[#585B7A] sm:text-base">
+    <header class="mb-6 flex items-center gap-3.5">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF914D]/18 text-[#FF9E61]">
+        <Flame className="h-6 w-6" aria-hidden="true" />
+      </div>
+      <div>
+        <h1 class="font-display text-3xl font-bold tracking-tight text-[#F4F5FF] sm:text-4xl">
+          Popular Games
+        </h1>
+        <p class="mt-1 max-w-2xl text-sm text-[#A8ACC8]">
         Ranked automatically by play count and player favourites.
-      </p>
+        </p>
+      </div>
     </header>
     <CatalogBrowser
       client:load

@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://arcadex.example.com';
 
 /**
- * Dev-only middleware so dynamically created game slugs (stored locally in /admin)
- * resolve to the reusable /games/template/ page during `astro dev`.
+ * Dev-only middleware so any /games/<slug> route resolves cleanly to the
+ * reusable /games/template/ page during `astro dev`.
  * On Cloudflare Pages, public/_redirects provides the equivalent rule.
  */
 function gameSlugFallbackPlugin() {

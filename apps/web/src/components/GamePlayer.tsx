@@ -23,7 +23,6 @@ interface GamePlayerProps {
   gameUrl?: string;
   thumbnail?: string;
   orientation?: 'landscape' | 'portrait' | 'responsive';
-  isTemplatePreview?: boolean;
   onStartPlay?: () => void;
 }
 
@@ -37,7 +36,6 @@ export default function GamePlayer({
   gameUrl = '',
   thumbnail,
   orientation = 'landscape',
-  isTemplatePreview = false,
   onStartPlay,
 }: GamePlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,7 +45,7 @@ export default function GamePlayer({
   const [muted, setMuted] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const hasValidBuild = !isTemplatePreview && isValidGameUrl(gameUrl);
+  const hasValidBuild = isValidGameUrl(gameUrl);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -113,7 +111,7 @@ export default function GamePlayer({
     setStarted(true);
     onStartPlay?.();
     if (!hasValidBuild) {
-      setStatusMessage('No HTML5 build URL attached yet. Publish a build in Admin to launch gameplay.');
+      setStatusMessage('This game is coming soon. Please check back shortly!');
     }
   };
 
@@ -125,9 +123,9 @@ export default function GamePlayer({
   return (
     <div
       ref={containerRef}
-      className="overflow-hidden rounded-3xl border border-[#E5E1F7] bg-[#20213A] shadow-[0_20px_50px_-20px_rgba(32,33,58,0.35)]"
+      className="overflow-hidden rounded-2xl border border-[#2A2E4F] bg-[#0B0C17] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)]"
     >
-      <div className={`relative w-full ${aspectClass} bg-[#20213A]`}>
+      <div className={`relative w-full ${aspectClass} bg-[#0B0C17]`}>
         {started && hasValidBuild ? (
           <iframe
             ref={iframeRef}
@@ -156,12 +154,12 @@ export default function GamePlayer({
                 Sandboxed HTML5 Player Ready
               </span>
               <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                {hasValidBuild ? `Ready to play ${title}` : 'Game Player Placeholder'}
+                {hasValidBuild ? `Ready to play ${title}` : 'Coming Soon'}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#D7D5F0]">
                 {hasValidBuild
-                  ? 'Click Play to mount this game securely inside an isolated iframe sandbox.'
-                  : 'Gameplay is not active yet. Once an HTML5 build URL is published in the Admin Dashboard, this player mounts it automatically.'}
+                  ? 'Click Play to launch this game right inside your browser.'
+                  : 'This game is launching soon. Check back shortly to play directly in your browser.'}
               </p>
 
               <button
@@ -184,7 +182,7 @@ export default function GamePlayer({
       </div>
 
       {/* Player toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#18192E] px-4 py-3 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262A48] bg-[#131526] px-4 py-3 text-white">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#18B47E]" />
           <span className="truncate font-display text-sm font-bold">{title}</span>

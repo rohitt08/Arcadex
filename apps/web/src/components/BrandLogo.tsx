@@ -20,10 +20,10 @@ export default function BrandLogo({ compact = false }: BrandLogoProps) {
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-xl font-bold tracking-tight text-[#20213A]">
-            Arca<span className="text-[#7856FF]">dex</span>
+          <span className="font-display text-xl font-bold tracking-tight text-[#F4F5FF]">
+            Arca<span className="text-[#9E86FF]">dex</span>
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8386A3]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7E82A6]">
             Play Portal
           </span>
         </span>

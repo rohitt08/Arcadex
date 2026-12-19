@@ -2,7 +2,6 @@
  * Arcadex API — Cloudflare Worker
  * Prepares future endpoints for:
  *  - Public catalog reads (/api/health, /api/games, /api/categories)
- *  - Admin R2 upload signing (/api/admin/upload-url) [JWT + RBAC protected]
  *  - Rate limiting preparation (plug Cloudflare Rate Limiting binding or KV)
  *
  * No service-role secrets are hardcoded here. Set SUPABASE_URL and
@@ -37,7 +36,7 @@ function getCorsHeaders(request: Request, env: Env): Record<string, string> {
   if (origin && allowed.includes(origin)) {
     return {
       'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       Vary: 'Origin',
     };
@@ -55,14 +54,6 @@ function jsonResponse(
     status,
     headers: { ...DEFAULT_HEADERS, ...corsHeaders },
   });
-}
-
-function checkAdminAuthHeader(request: Request): { ok: boolean; error?: string } {
-  const auth = request.headers.get('Authorization') ?? '';
-  if (!auth.startsWith('Bearer ') || auth.length < 20) {
-    return { ok: false, error: 'Missing or invalid Bearer token.' };
-  }
-  return { ok: true };
 }
 
 export default {
@@ -94,8 +85,6 @@ export default {
       }
 
       if (url.pathname === '/api/games' && request.method === 'GET') {
-        // Placeholder empty catalogue response until Supabase secrets are wired.
-        // Replace with Supabase REST/SDK query scoped to status = 'published'.
         return jsonResponse(
           {
             games: [],
@@ -114,33 +103,6 @@ export default {
             note: 'Connect SUPABASE_URL to serve live PostgreSQL categories from Worker API.',
           },
           200,
-          cors,
-        );
-      }
-
-      if (url.pathname === '/api/admin/upload-url' && request.method === 'POST') {
-        const authCheck = checkAdminAuthHeader(request);
-        if (!authCheck.ok) {
-          return jsonResponse({ error: authCheck.error }, 401, cors);
-        }
-
-        if (!env.GAME_ASSETS) {
-          return jsonResponse(
-            {
-              error: 'R2 GAME_ASSETS binding is not configured yet.',
-              hint: 'Create an R2 bucket and uncomment r2_buckets in apps/api/wrangler.jsonc.',
-            },
-            501,
-            cors,
-          );
-        }
-
-        return jsonResponse(
-          {
-            status: 'ready',
-            message: 'Verify Supabase JWT + admin_roles before issuing signed R2 upload keys.',
-          },
-          501,
           cors,
         );
       }

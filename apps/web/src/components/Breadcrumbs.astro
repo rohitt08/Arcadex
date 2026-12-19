@@ -13,20 +13,20 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-1.5 text-sm font-medium text-[#585B7A]">
-  <a href="/" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 hover:bg-[#EFEAFF] hover:text-[#5B3BE8]">
+<nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#A8ACC8]">
+  <a href="/" class="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 transition-colors hover:bg-[#1E213A] hover:text-[#F4F5FF]">
     <Home className="h-3.5 w-3.5" />
     <span>Home</span>
   </a>
   {items.map((item, idx) => (
     <>
-      <ChevronRight className="h-3.5 w-3.5 text-[#B4B0CC]" aria-hidden="true" />
+      <ChevronRight className="h-3.5 w-3.5 text-[#555A82]" aria-hidden="true" />
       {item.href && idx < items.length - 1 ? (
-        <a href={item.href} class="rounded-lg px-1.5 py-0.5 hover:bg-[#EFEAFF] hover:text-[#5B3BE8]">
+        <a href={item.href} class="rounded-lg px-1.5 py-0.5 transition-colors hover:bg-[#1E213A] hover:text-[#F4F5FF]">
           {item.label}
         </a>
       ) : (
-        <span class="px-1.5 py-0.5 font-bold text-[#20213A]" aria-current="page">
+        <span class="px-1.5 py-0.5 font-bold text-[#F4F5FF]" aria-current="page">
           {item.label}
         </span>
       )}

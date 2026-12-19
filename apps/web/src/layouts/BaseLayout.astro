@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import Navbar from '@/components/Navbar';
+import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer.astro';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = 'Arcadex — Play Original HTML5 Browser Games',
+  title = 'Arcadex - Play Original HTML5 Browser Games',
   description = 'Discover and play fast, playful, zero-download HTML5 browser games across puzzle, arcade, racing, adventure, memory, strategy, sports, and casual genres.',
   canonicalPath,
   ogImage = '/favicon.svg',
@@ -28,11 +29,15 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7856FF" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0E0F1C" />
+    <style is:inline>
+      html, body { background-color: #0E0F1C; color: #F4F5FF; color-scheme: dark; }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>{title}</title>
@@ -59,7 +64,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
       rel="stylesheet"
     />
   </head>
-  <body class="flex min-h-screen flex-col bg-[#F8F7FF] text-[#20213A]">
+  <body class="flex min-h-[100dvh] flex-col bg-[#0E0F1C] text-[#F4F5FF]">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#7856FF] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
@@ -69,10 +74,41 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
 
     <Navbar client:load currentPath={Astro.url.pathname} />
 
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
+    <div class="flex min-w-0 flex-1">
+      <Sidebar client:load currentPath={Astro.url.pathname} />
 
-    {!hideFooter && <Footer />}
+      <div class="flex min-w-0 flex-1 flex-col">
+        <main id="main-content" class="flex-1 min-w-0">
+          <slot />
+        </main>
+
+        {!hideFooter && <Footer />}
+      </div>
+    </div>
+    <script is:inline>
+      (() => {
+        if (window.__axSidebarBound) return;
+        window.__axSidebarBound = true;
+        const root = document.documentElement;
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null;
+          if (!target) return;
+          if (target.closest('[data-sidebar-toggle]')) {
+            if (window.innerWidth >= 1024) {
+              root.dataset.sidebar = root.dataset.sidebar === 'collapsed' ? 'expanded' : 'collapsed';
+            } else {
+              root.dataset.mobileSidebar = root.dataset.mobileSidebar === 'open' ? 'closed' : 'open';
+            }
+            return;
+          }
+          if (target.closest('[data-mobile-sidebar-close]')) {
+            root.dataset.mobileSidebar = 'closed';
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') root.dataset.mobileSidebar = 'closed';
+        });
+      })();
+    </script>
   </body>
 </html>

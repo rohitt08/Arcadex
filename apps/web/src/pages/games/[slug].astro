@@ -21,7 +21,7 @@ const { game } = Astro.props;
 ---
 
 <BaseLayout
-  title={game ? `${game.title} — Play on Arcadex` : 'Game — Arcadex'}
+  title={game ? `${game.title} - Play on Arcadex` : 'Game - Arcadex'}
   description={game?.shortDescription || 'Play HTML5 games directly in your browser on Arcadex.'}
 >
   <GameDetailClient client:load initialSlug={slug} />

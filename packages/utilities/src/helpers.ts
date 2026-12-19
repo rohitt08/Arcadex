@@ -1,18 +1,6 @@
-import type { Achievement, AdSlotSettings, PlatformCatalogState } from '@arcadex/types';
+import type { Achievement, PlatformCatalogState } from '@arcadex/types';
 import { DEFAULT_CATEGORIES } from './defaultCategories';
-
-export const EMPTY_AD_SETTINGS: AdSlotSettings = {
-  websiteAdsEnabled: false,
-  h5GameAdsEnabled: false,
-  adsensePublisherId: '',
-  headerSlotId: '',
-  sidebarSlotId: '',
-  interstitialEnabled: false,
-  rewardedAdsEnabled: false,
-  frequencyCapMinutes: 5,
-  consentBannerRequired: true,
-  updatedAt: new Date(0).toISOString(),
-};
+import { DEFAULT_GAMES } from './defaultGames';
 
 export const INITIAL_ACHIEVEMENTS: Achievement[] = [
   {
@@ -63,13 +51,10 @@ export const INITIAL_ACHIEVEMENTS: Achievement[] = [
 
 export function createEmptyCatalogState(): PlatformCatalogState {
   return {
-    games: [],
+    games: DEFAULT_GAMES.map((g) => ({ ...g })),
     categories: DEFAULT_CATEGORIES.map((c) => ({ ...c })),
     favorites: [],
     recentlyPlayed: [],
-    activities: [],
-    adSettings: { ...EMPTY_AD_SETTINGS },
-    registeredPlayersCount: 0,
   };
 }
 
@@ -96,13 +81,6 @@ export function formatRelativeDate(iso: string | null | undefined): string {
   const days = Math.floor(hours / 24);
   if (days < 30) return `${days}d ago`;
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-export function generateId(prefix: string): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return `${prefix}-${crypto.randomUUID()}`;
-  }
-  return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 100000)}`;
 }
 
 export function sanitizeText(value: string, maxLength = 2000): string {

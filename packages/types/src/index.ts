@@ -4,8 +4,6 @@ export type GameOrientation = 'landscape' | 'portrait' | 'responsive';
 
 export type SupportedDevice = 'desktop' | 'mobile' | 'tablet';
 
-export type AdminRoleName = 'owner' | 'admin' | 'editor';
-
 export interface Game {
   id: string;
   title: string;
@@ -31,15 +29,6 @@ export interface Game {
   updatedAt: string;
 }
 
-export type GameInput = Omit<
-  Game,
-  'id' | 'playCount' | 'favoriteCount' | 'createdAt' | 'updatedAt'
-> & {
-  id?: string;
-  playCount?: number;
-  favoriteCount?: number;
-};
-
 export interface Category {
   id: string;
   name: string;
@@ -52,10 +41,6 @@ export interface Category {
   createdAt: string;
   updatedAt: string;
 }
-
-export type CategoryInput = Omit<Category, 'id' | 'createdAt' | 'updatedAt'> & {
-  id?: string;
-};
 
 export interface Profile {
   id: string;
@@ -102,34 +87,9 @@ export interface ScoreEntry {
   createdAt: string;
 }
 
-export interface AdminActivity {
-  id: string;
-  actor: string;
-  action: string;
-  entityType: 'game' | 'category' | 'settings' | 'auth';
-  entityLabel: string;
-  timestamp: string;
-}
-
-export interface AdSlotSettings {
-  websiteAdsEnabled: boolean;
-  h5GameAdsEnabled: boolean;
-  adsensePublisherId: string;
-  headerSlotId: string;
-  sidebarSlotId: string;
-  interstitialEnabled: boolean;
-  rewardedAdsEnabled: boolean;
-  frequencyCapMinutes: number;
-  consentBannerRequired: boolean;
-  updatedAt: string;
-}
-
 export interface PlatformCatalogState {
   games: Game[];
   categories: Category[];
   favorites: string[];
   recentlyPlayed: Array<{ gameId: string; playedAt: string }>;
-  activities: AdminActivity[];
-  adSettings: AdSlotSettings;
-  registeredPlayersCount: number;
 }

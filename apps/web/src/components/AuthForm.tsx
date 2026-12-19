@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, KeyRound, Mail, UserRound } from 'lucide-react';
 import { BUTTON_VARIANTS } from '@arcadex/ui';
-import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 import BrandLogo from './BrandLogo';
 
 interface AuthFormProps {
@@ -29,9 +29,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
     const supabase = getSupabaseClient();
     if (!supabase) {
-      setError(
-        'Supabase Auth is not connected yet. Set PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY in apps/web/.env to enable real authentication.',
-      );
+      setError('Account sign-in is coming soon. You can browse and play freely as a guest.');
       return;
     }
 
@@ -69,31 +67,20 @@ export default function AuthForm({ mode }: AuthFormProps) {
         <div className="flex justify-center">
           <BrandLogo />
         </div>
-        <h1 className="font-display mt-6 text-center text-2xl font-bold text-[#20213A]">
+        <h1 className="font-display mt-6 text-center text-2xl font-bold text-[#F4F5FF]">
           {titles.heading}
         </h1>
-        <p className="mt-1.5 text-center text-sm text-[#585B7A]">{titles.sub}</p>
-
-        {!isSupabaseConfigured && (
-          <div className="mt-5 rounded-2xl border border-[#F3E2A2] bg-[#FFF8DF] p-3.5 text-xs leading-relaxed text-[#6B5003]">
-            <strong>Auth Integration Ready:</strong> No Supabase credentials are configured in this
-            environment yet. Guests can still browse freely via{' '}
-            <a href="/profile" className="font-bold underline">
-              /profile
-            </a>
-            .
-          </div>
-        )}
+        <p className="mt-1.5 text-center text-sm text-[#A8ACC8]">{titles.sub}</p>
 
         {error && (
-          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#F7B8C5] bg-[#FEECEF] p-3.5 text-xs font-medium text-[#A1233D]">
+          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#FF5E7E]/35 bg-[#FF5E7E]/15 p-3.5 text-xs font-medium text-[#FF9AB0]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#B0EBDA] bg-[#E5F9F2] p-3.5 text-xs font-medium text-[#0E7452]">
+          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#22D196]/35 bg-[#22D196]/15 p-3.5 text-xs font-medium text-[#5EF0BC]">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{success}</span>
           </div>
@@ -102,11 +89,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {mode === 'signup' && (
             <div>
-              <label htmlFor="auth-name" className="mb-1.5 block text-xs font-bold text-[#20213A]">
+              <label htmlFor="auth-name" className="mb-1.5 block text-xs font-bold text-[#E1E3F5]">
                 Display Name
               </label>
               <div className="relative">
-                <UserRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8386A3]" />
+                <UserRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#787CA0]" />
                 <input
                   id="auth-name"
                   type="text"
@@ -114,18 +101,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="PlayerOne"
-                  className="w-full rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] py-2.5 pl-10 pr-4 text-sm text-[#20213A] focus:border-[#7856FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
+                  className="w-full rounded-2xl border border-[#2C3156] bg-[#1E213A] py-2.5 pl-10 pr-4 text-sm text-[#F4F5FF] placeholder:text-[#787CA0] focus:border-[#7856FF] focus:bg-[#232747] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/25"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="mb-1.5 block text-xs font-bold text-[#20213A]">
+            <label htmlFor="auth-email" className="mb-1.5 block text-xs font-bold text-[#E1E3F5]">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8386A3]" />
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#787CA0]" />
               <input
                 id="auth-email"
                 type="email"
@@ -133,18 +120,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] py-2.5 pl-10 pr-4 text-sm text-[#20213A] focus:border-[#7856FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
+                className="w-full rounded-2xl border border-[#2C3156] bg-[#1E213A] py-2.5 pl-10 pr-4 text-sm text-[#F4F5FF] placeholder:text-[#787CA0] focus:border-[#7856FF] focus:bg-[#232747] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/25"
               />
             </div>
           </div>
 
           {mode !== 'forgot' && (
             <div>
-              <label htmlFor="auth-password" className="mb-1.5 block text-xs font-bold text-[#20213A]">
+              <label htmlFor="auth-password" className="mb-1.5 block text-xs font-bold text-[#E1E3F5]">
                 Password
               </label>
               <div className="relative">
-                <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8386A3]" />
+                <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#787CA0]" />
                 <input
                   id="auth-password"
                   type="password"
@@ -153,13 +140,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] py-2.5 pl-10 pr-4 text-sm text-[#20213A] focus:border-[#7856FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
+                  className="w-full rounded-2xl border border-[#2C3156] bg-[#1E213A] py-2.5 pl-10 pr-4 text-sm text-[#F4F5FF] placeholder:text-[#787CA0] focus:border-[#7856FF] focus:bg-[#232747] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/25"
                 />
               </div>
             </div>
           )}
 
-          <button type="submit" disabled={loading} className={`${BUTTON_VARIANTS.primary} w-full py-3`}>
+          <button type="submit" disabled={loading} className={`${BUTTON_VARIANTS.primary} w-full rounded-full py-3`}>
             {loading
               ? 'Please wait...'
               : mode === 'login'
@@ -170,15 +157,15 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </button>
         </form>
 
-        <div className="mt-6 flex flex-col items-center gap-2 text-xs font-semibold text-[#585B7A]">
+        <div className="mt-6 flex flex-col items-center gap-2 text-xs font-semibold text-[#A8ACC8]">
           {mode === 'login' && (
             <>
-              <a href="/forgot-password" className="text-[#7856FF] hover:underline">
+              <a href="/forgot-password" className="text-[#A991FF] hover:underline">
                 Forgot your password?
               </a>
               <p>
                 New here?{' '}
-                <a href="/signup" className="text-[#7856FF] hover:underline">
+                <a href="/signup" className="text-[#A991FF] hover:underline">
                   Create an account
                 </a>
               </p>
@@ -187,13 +174,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
           {mode === 'signup' && (
             <p>
               Already have an account?{' '}
-              <a href="/login" className="text-[#7856FF] hover:underline">
+              <a href="/login" className="text-[#A991FF] hover:underline">
                 Sign in
               </a>
             </p>
           )}
           {mode === 'forgot' && (
-            <a href="/login" className="text-[#7856FF] hover:underline">
+            <a href="/login" className="text-[#A991FF] hover:underline">
               Back to Sign In
             </a>
           )}

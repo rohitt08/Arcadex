@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
+import { ArrowUpDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import type { GameSortOption } from '@arcadex/utilities';
 import { useCatalog } from '@/lib/useCatalog';
+import CustomSelect from './CustomSelect';
 import EmptyState from './EmptyState';
 import ErrorBoundary from './ErrorBoundary';
 import GameGrid from './GameGrid';
@@ -19,8 +20,8 @@ export default function CatalogBrowser({
   initialCategorySlug = 'all',
   initialSort = 'newest',
   lockCategory = false,
-  emptyTitle = 'No games published yet',
-  emptyDescription = 'Your Arcadex catalogue is clean and ready. Add and publish your first HTML5 game from the Admin Dashboard to populate this page automatically.',
+  emptyTitle = 'New games coming soon',
+  emptyDescription = 'We are getting our first collection of original browser games ready. Browse categories and check back soon!',
 }: CatalogBrowserProps) {
   const { state, ready, service } = useCatalog();
   const [search, setSearch] = useState('');
@@ -57,8 +58,8 @@ export default function CatalogBrowser({
 
   return (
     <ErrorBoundary fallbackTitle="Catalogue view encountered an error">
-      <div className="space-y-6">
-        <div className="ax-card flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="space-y-5">
+        <div className="ax-card relative z-30 flex flex-col gap-3.5 p-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex-1 lg:max-w-md">
             <SearchBar
               initialQuery={search}
@@ -68,44 +69,35 @@ export default function CatalogBrowser({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             {!lockCategory && (
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-[#8386A3]" aria-hidden="true" />
-                <label htmlFor="category-filter" className="sr-only">
-                  Filter by category
-                </label>
-                <select
-                  id="category-filter"
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="rounded-xl border border-[#E5E1F7] bg-[#F8F7FF] px-3 py-2 text-sm font-semibold text-[#20213A] focus:border-[#7856FF] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
-                >
-                  <option value="all">All Categories</option>
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <CustomSelect
+                id="category-filter"
+                ariaLabel="Filter by category"
+                value={selectedCategory}
+                onChange={setSelectedCategory}
+                icon={<SlidersHorizontal className="h-4 w-4" aria-hidden="true" />}
+                minWidthClass="w-full sm:w-auto sm:min-w-[175px]"
+                options={[
+                  { value: 'all', label: 'All Categories' },
+                  ...categories.map((cat) => ({ value: cat.slug, label: cat.name })),
+                ]}
+              />
             )}
 
-            <div>
-              <label htmlFor="sort-filter" className="sr-only">
-                Sort games
-              </label>
-              <select
-                id="sort-filter"
-                value={sort}
-                onChange={(e) => setSort(e.target.value as GameSortOption)}
-                className="rounded-xl border border-[#E5E1F7] bg-[#F8F7FF] px-3 py-2 text-sm font-semibold text-[#20213A] focus:border-[#7856FF] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
-              >
-                <option value="newest">Newest First</option>
-                <option value="popular">Most Popular</option>
-                <option value="title">A to Z</option>
-              </select>
-            </div>
+            <CustomSelect
+              id="sort-filter"
+              ariaLabel="Sort games"
+              value={sort}
+              onChange={(val) => setSort(val as GameSortOption)}
+              icon={<ArrowUpDown className="h-4 w-4" aria-hidden="true" />}
+              minWidthClass="w-full sm:w-auto sm:min-w-[165px]"
+              options={[
+                { value: 'newest', label: 'Newest First' },
+                { value: 'popular', label: 'Most Popular' },
+                { value: 'title', label: 'A to Z' },
+              ]}
+            />
           </div>
         </div>
 
@@ -117,7 +109,7 @@ export default function CatalogBrowser({
               className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                 selectedCategory === 'all'
                   ? 'bg-[#7856FF] text-white'
-                  : 'border border-[#E5E1F7] bg-white text-[#585B7A] hover:bg-[#EFEAFF]'
+                  : 'border border-[#2A2E4F] bg-[#16182C] text-[#A8ACC8] hover:border-[#4B5187] hover:text-white'
               }`}
             >
               All
@@ -129,8 +121,8 @@ export default function CatalogBrowser({
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                   selectedCategory === cat.slug
-                    ? 'text-white'
-                    : 'border border-[#E5E1F7] bg-white text-[#585B7A] hover:bg-[#EFEAFF]'
+                    ? 'text-[#141526]'
+                    : 'border border-[#2A2E4F] bg-[#16182C] text-[#A8ACC8] hover:border-[#4B5187] hover:text-white'
                 }`}
                 style={selectedCategory === cat.slug ? { backgroundColor: cat.color } : undefined}
               >
@@ -140,7 +132,7 @@ export default function CatalogBrowser({
           </div>
         )}
 
-        <div className="flex items-center justify-between text-sm font-semibold text-[#585B7A]">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#A8ACC8]">
           <span>
             {filtered.length} {filtered.length === 1 ? 'game' : 'games'} found
           </span>
@@ -151,8 +143,9 @@ export default function CatalogBrowser({
                 setSearch('');
                 if (!lockCategory) setSelectedCategory('all');
               }}
-              className="text-xs font-bold text-[#7856FF] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#A991FF] hover:underline cursor-pointer"
             >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset filters
             </button>
           )}
@@ -160,6 +153,7 @@ export default function CatalogBrowser({
 
         {filtered.length > 0 ? (
           <GameGrid
+            columns="5"
             games={filtered}
             categories={categories}
             favorites={state.favorites}
@@ -169,7 +163,7 @@ export default function CatalogBrowser({
           <EmptyState
             variant="search"
             title="No matching games found"
-            description="Try a different keyword or switch category filters. Remember: the catalogue starts empty until games are published."
+            description="Try a different keyword or switch category filters to explore other genres."
             actionLabel="Browse All Categories"
             actionHref="/categories"
           />
@@ -178,10 +172,8 @@ export default function CatalogBrowser({
             variant="arcade"
             title={emptyTitle}
             description={emptyDescription}
-            actionLabel="Open Admin Dashboard"
-            actionHref="/admin"
-            secondaryLabel="Preview Game Page Template"
-            secondaryHref="/games/template"
+            actionLabel="Browse Categories"
+            actionHref="/categories"
           />
         )}
       </div>

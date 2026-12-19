@@ -11,7 +11,7 @@ interface SearchBarProps {
 
 export default function SearchBar({
   initialQuery = '',
-  placeholder = 'Search games, genres, or tags...',
+  placeholder = 'Search games...',
   onChangeQuery,
   navigateOnSubmit = true,
   className = '',
@@ -34,7 +34,7 @@ export default function SearchBar({
         Search games
       </label>
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8386A3]"
+        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#787CA0]"
         aria-hidden="true"
       />
       <input
@@ -46,7 +46,7 @@ export default function SearchBar({
           onChangeQuery?.(e.target.value);
         }}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-[#E5E1F7] bg-[#F8F7FF] py-2.5 pl-10 pr-9 text-sm font-medium text-[#20213A] placeholder:text-[#8386A3] transition-colors focus:border-[#7856FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7856FF]/20"
+        className="w-full rounded-full border border-[#2C3156] bg-[#1E213A] py-2 pl-10 pr-9 text-sm font-medium text-[#F4F5FF] placeholder:text-[#787CA0] transition-all focus:border-[#7856FF] focus:bg-[#232747] focus:outline-none focus:ring-2 focus:ring-[#7856FF]/30"
       />
       {query && (
         <button
@@ -56,7 +56,7 @@ export default function SearchBar({
             onChangeQuery?.('');
           }}
           aria-label="Clear search"
-          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#8386A3] hover:bg-[#EFEAFF] hover:text-[#20213A] cursor-pointer"
+          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#9599BA] hover:bg-[#2E3357] hover:text-white cursor-pointer"
         >
           <X className="h-3.5 w-3.5" />
         </button>

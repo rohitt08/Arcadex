@@ -1,41 +1,45 @@
-/* Arcadex Reusable Design Tokens */
+/* Arcadex Dark Theme Design Tokens */
 :root {
+  color-scheme: dark;
+
   --ax-primary: #7856FF;
-  --ax-primary-hover: #6542F5;
-  --ax-primary-deep: #5232D9;
-  --ax-primary-soft: #EFEAFF;
+  --ax-primary-hover: #896BFF;
+  --ax-primary-deep: #5333DA;
+  --ax-primary-soft: rgba(120, 86, 255, 0.16);
+  --ax-primary-text: #A991FF;
   --ax-secondary: #FF914D;
-  --ax-secondary-hover: #F27B32;
-  --ax-secondary-soft: #FFF0E5;
+  --ax-secondary-hover: #FFA065;
+  --ax-secondary-soft: rgba(255, 145, 77, 0.16);
   --ax-accent: #FFD65A;
-  --ax-accent-deep: #E5B62B;
-  --ax-accent-soft: #FFF8DF;
+  --ax-accent-deep: #D4A41C;
+  --ax-accent-soft: rgba(255, 214, 90, 0.14);
 
-  --ax-bg: #F8F7FF;
-  --ax-surface: #FFFFFF;
-  --ax-surface-muted: #F2F0FC;
-  --ax-border: #E5E1F7;
-  --ax-border-strong: #CFC8F0;
+  --ax-bg: #0E0F1C;
+  --ax-surface: #16182C;
+  --ax-surface-muted: #1E213A;
+  --ax-surface-hover: #252847;
+  --ax-border: #2A2E4F;
+  --ax-border-strong: #3E4473;
 
-  --ax-text: #20213A;
-  --ax-text-muted: #585B7A;
-  --ax-text-subtle: #8386A3;
+  --ax-text: #F4F5FF;
+  --ax-text-muted: #A8ACC8;
+  --ax-text-subtle: #787CA0;
 
-  --ax-success: #18B47E;
-  --ax-success-soft: #E5F9F2;
-  --ax-danger: #EF4D6B;
-  --ax-danger-soft: #FEECEF;
-  --ax-info: #2F9BFF;
-  --ax-info-soft: #E8F4FF;
+  --ax-success: #22D196;
+  --ax-success-soft: rgba(34, 209, 150, 0.15);
+  --ax-danger: #FF5E7E;
+  --ax-danger-soft: rgba(255, 94, 126, 0.15);
+  --ax-info: #4DA8FF;
+  --ax-info-soft: rgba(77, 168, 255, 0.15);
 
   --ax-radius-sm: 0.75rem;
   --ax-radius-md: 1rem;
-  --ax-radius-lg: 1.5rem;
-  --ax-radius-xl: 2rem;
+  --ax-radius-lg: 1.25rem;
+  --ax-radius-xl: 1.75rem;
 
-  --ax-shadow-card: 0 8px 24px -10px rgba(32, 33, 58, 0.1), 0 2px 6px -2px rgba(120, 86, 255, 0.06);
-  --ax-shadow-hover: 0 18px 36px -14px rgba(120, 86, 255, 0.24), 0 4px 12px -4px rgba(32, 33, 58, 0.08);
-  --ax-shadow-pop: 0 12px 32px -12px rgba(32, 33, 58, 0.18);
+  --ax-shadow-card: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+  --ax-shadow-hover: 0 18px 36px -14px rgba(120, 86, 255, 0.32), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --ax-shadow-pop: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
 
   --ax-font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --ax-font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;

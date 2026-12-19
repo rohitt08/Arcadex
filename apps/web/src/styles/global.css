@@ -5,16 +5,16 @@
 
 @theme {
   --color-primary: #7856FF;
-  --color-primary-hover: #6542F5;
-  --color-primary-soft: #EFEAFF;
+  --color-primary-hover: #896BFF;
+  --color-primary-soft: rgba(120, 86, 255, 0.16);
   --color-secondary: #FF914D;
-  --color-secondary-soft: #FFF0E5;
+  --color-secondary-soft: rgba(255, 145, 77, 0.16);
   --color-accent: #FFD65A;
-  --color-accent-soft: #FFF8DF;
-  --color-canvas: #F8F7FF;
-  --color-ink: #20213A;
-  --color-muted: #585B7A;
-  --color-line: #E5E1F7;
+  --color-accent-soft: rgba(255, 214, 90, 0.14);
+  --color-canvas: #0E0F1C;
+  --color-ink: #F4F5FF;
+  --color-muted: #A8ACC8;
+  --color-line: #2A2E4F;
   --font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -24,14 +24,30 @@
     background-color: var(--ax-bg);
     color: var(--ax-text);
     font-family: var(--ax-font-body);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100dvh;
+    overflow-x: clip;
     background-color: var(--ax-bg);
+    color: var(--ax-text);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -39,32 +55,101 @@
   }
 
   ::selection {
-    background-color: #EFEAFF;
-    color: #5232D9;
+    background-color: rgba(120, 86, 255, 0.35);
+    color: #FFFFFF;
   }
 }
 
 .ax-grid-pattern {
   background-image:
-    radial-gradient(rgba(120, 86, 255, 0.14) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
+    radial-gradient(rgba(161, 138, 255, 0.16) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
 }
 
 .ax-card {
-  background: #FFFFFF;
-  border: 1px solid #E5E1F7;
-  border-radius: 1.5rem;
-  box-shadow: var(--ax-shadow-card);
+  background: #16182C;
+  border: 1px solid #2A2E4F;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
+.ax-hero-glow {
+  background-color: #171A33;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(120, 86, 255, 0.28), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.18), transparent 42%),
+    radial-gradient(circle at 80% 0%, rgba(255, 145, 77, 0.16), transparent 36%);
+  border-color: #363C6B;
 }
 
 .ax-card-hover {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
 }
 
 .ax-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #CFC8F0;
-  box-shadow: var(--ax-shadow-hover);
+  transform: translateY(-3px);
+  border-color: #6B5CE7;
+  box-shadow: 0 16px 32px -12px rgba(120, 86, 255, 0.38), 0 4px 12px -4px rgba(0, 0, 0, 0.55);
+}
+
+.ax-scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #32375E transparent;
+}
+
+.ax-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ax-scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ax-scroll-thin::-webkit-scrollbar-thumb {
+  background-color: #32375E;
+  border-radius: 9999px;
+}
+
+.ax-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.ax-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ax-grid-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 220px;
+}
+
+/* Bullet-proof CSS-driven sidebar toggle (works instantly without React hydration race) */
+@media (min-width: 1024px) {
+  #ax-desktop-sidebar {
+    width: 220px;
+    border-right: 1px solid #262A48;
+    opacity: 1;
+    overflow: hidden;
+    transition: width 220ms ease, opacity 180ms ease, border-color 180ms ease;
+  }
+
+  html[data-sidebar="collapsed"] #ax-desktop-sidebar {
+    width: 0 !important;
+    border-right-width: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  #ax-mobile-sidebar-overlay {
+    display: none;
+  }
+
+  html[data-mobile-sidebar="open"] #ax-mobile-sidebar-overlay {
+    display: flex;
+  }
 }

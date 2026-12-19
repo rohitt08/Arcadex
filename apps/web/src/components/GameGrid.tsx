@@ -6,7 +6,7 @@ interface GameGridProps {
   categories: Category[];
   favorites: string[];
   onToggleFavorite?: (gameId: string) => void;
-  columns?: '3' | '4';
+  columns?: '3' | '4' | '5';
 }
 
 export default function GameGrid({
@@ -19,12 +19,14 @@ export default function GameGrid({
   const categoryMap = new Map(categories.map((c) => [c.id, c]));
   const favSet = new Set(favorites);
   const gridClass =
-    columns === '3'
-      ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
-      : 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+    columns === '5'
+      ? 'grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'
+      : columns === '3'
+        ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5 lg:grid-cols-3'
+        : 'grid grid-cols-2 gap-2.5 sm:gap-3.5 sm:grid-cols-3 lg:grid-cols-4';
 
   return (
-    <div className={gridClass}>
+    <div className={`${gridClass} ax-grid-perf`}>
       {games.map((game) => (
         <GameCard
           key={game.id}

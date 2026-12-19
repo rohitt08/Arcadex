@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import CatalogBrowser from '@/components/CatalogBrowser';
+import CategoryIcon from '@/components/CategoryIcon';
 import { DEFAULT_CATEGORIES } from '@arcadex/utilities';
 
 export function getStaticPaths() {
@@ -15,36 +16,38 @@ const { category } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${category.name} Games — Arcadex`}
+  title={`${category.name} Games - Arcadex`}
   description={category.description}
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
     <Breadcrumbs items={[{ label: 'Categories', href: '/categories' }, { label: category.name }]} />
 
     <header
-      class="mb-8 flex flex-col gap-3 rounded-3xl border border-[#E5E1F7] bg-white p-6 sm:p-8"
-      style={`border-top: 5px solid ${category.color};`}
+      class="mb-6 flex items-center gap-4 rounded-2xl border border-[#2A2E4F] bg-[#16182C] p-5 sm:p-6"
+      style={`border-top: 4px solid ${category.color};`}
     >
-      <span
-        class="w-fit rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+      <div
+        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
         style={`background-color: ${category.accentBg}; color: ${category.color};`}
       >
-        Genre Hub
-      </span>
-      <h1 class="font-display text-3xl font-bold tracking-tight text-[#20213A] sm:text-4xl">
-        {category.name} Games
-      </h1>
-      <p class="max-w-2xl text-sm text-[#585B7A] sm:text-base">
-        {category.description}
-      </p>
+        <CategoryIcon name={category.icon} className="h-6 w-6" />
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-2xl font-bold tracking-tight text-[#F4F5FF] sm:text-3xl">
+          {category.name} Games
+        </h1>
+        <p class="mt-1 max-w-2xl text-sm text-[#A8ACC8]">
+          {category.description}
+        </p>
+      </div>
     </header>
 
     <CatalogBrowser
       client:load
       initialCategorySlug={category.slug}
       lockCategory={true}
-      emptyTitle={`No ${category.name} games published yet`}
-      emptyDescription={`The ${category.name} shelf is ready. Publish a game assigned to ${category.name} inside the Admin Dashboard to show it here.`}
+      emptyTitle={`${category.name} games coming soon`}
+      emptyDescription={`We are preparing new ${category.name} titles right now. Explore another genre while you wait!`}
     />
   </div>
 </BaseLayout>

@@ -25,18 +25,18 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="rounded-3xl border border-[#F6C8D2] bg-[#FEECEF] p-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#EF4D6B] shadow-sm">
+        <div className="rounded-2xl border border-[#FF5E7E]/35 bg-[#FF5E7E]/12 p-8 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1E213A] text-[#FF7A95] shadow-sm">
             <AlertTriangle className="h-6 w-6" />
           </div>
-          <h3 className="font-display text-lg font-bold text-[#20213A]">
+          <h3 className="font-display text-lg font-bold text-[#F4F5FF]">
             {this.props.fallbackTitle ?? 'Something tripped up this module'}
           </h3>
-          <p className="mt-1.5 text-sm text-[#585B7A]">{this.state.message}</p>
+          <p className="mt-1.5 text-sm text-[#A8ACC8]">{this.state.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
-            className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#7856FF] px-4 py-2 text-sm font-bold text-white hover:bg-[#6542F5] cursor-pointer"
+            className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#7856FF] px-4 py-2 text-sm font-bold text-white hover:bg-[#896BFF] cursor-pointer"
           >
             <RefreshCw className="h-4 w-4" />
             Try Again

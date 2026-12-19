@@ -1,12 +1,12 @@
-# How to Add and Publish HTML5 Games
+# How to Add Games Manually
 
-Arcadex is designed so you never have to modify website pages or components to launch a new game.
+Arcadex uses a single file for game definitions so you never have to modify page components when launching a new game.
 
 ## 1. Host the HTML5 Game Build
 
 1. Export your game as static web assets (`index.html`, JS, CSS, audio, sprites).
 2. Upload the build folder to **Cloudflare R2** (recommended) or any HTTPS origin, preferably on a separate CDN domain such as `https://games.arcadex.example.com/<slug>/index.html` to preserve strict origin isolation.
-3. Verify the game does not rely on `eval` inside the parent page and works cleanly inside an iframe.
+3. Verify the game works cleanly inside a sandboxed iframe.
 
 ## 2. Optional: Speak the Arcadex Game SDK
 
@@ -22,30 +22,50 @@ window.parent.postMessage({ channel: 'arcadex.game.v1', type: 'GAME_OVER', score
 
 The player component (`apps/web/src/components/GamePlayer.tsx`) validates `event.origin` and message shape before acting.
 
-## 3. Publish via Admin Studio (`/admin`)
+## 3. Register the Game in `defaultGames.ts`
 
-1. Open `/admin` and sign in (or enter Local Preview Mode before Supabase is wired).
-2. Go to **Games → Add Game**.
-3. Fill in:
-   - **Title & URL Slug** (slug must be unique, lowercase, hyphenated)
-   - **Category** (Puzzle, Arcade, Racing, Adventure, Memory, Strategy, Sports, or Casual)
-   - **Short & Full Description**
-   - **Game Build URL** (must start with `https://`, `http://`, or `/`)
-   - **Thumbnail** (URL from R2 CDN or local preview image upload)
-   - **Instructions & Controls**
-   - **Orientation** (`landscape`, `portrait`, or `responsive`)
-   - **Supported Devices** (`desktop`, `tablet`, `mobile`)
-   - **Flags** (`Featured`, `Trending`)
-4. Set **Status** to `published` and save.
+Open `packages/utilities/src/defaultGames.ts` and add an entry to `DEFAULT_GAMES`:
+
+```ts
+export const DEFAULT_GAMES: Game[] = [
+  {
+    id: 'game-orb-hop',
+    title: 'Orb Hop',
+    slug: 'orb-hop',
+    shortDescription: 'Bounce across floating tiles and beat the clock.',
+    description: 'Full description shown on /games/orb-hop.',
+    thumbnail: '/images/orb-hop.webp',
+    categoryId: 'cat-arcade',
+    gameUrl: 'https://games.yourdomain.com/orb-hop/index.html',
+    gameVersion: '1.0.0',
+    orientation: 'landscape',
+    supportedDevices: ['desktop', 'tablet', 'mobile'],
+    instructions: 'Land on every glowing pad to earn bonus multipliers.',
+    controls: 'Arrow keys / WASD or tap left/right on mobile.',
+    tags: ['arcade', 'reflex'],
+    status: 'published',
+    isFeatured: true,
+    isTrending: true,
+    playCount: 0,
+    favoriteCount: 0,
+    publishedAt: '2026-12-20T00:00:00.000Z',
+    createdAt: '2026-12-20T00:00:00.000Z',
+    updatedAt: '2026-12-20T00:00:00.000Z',
+  },
+];
+```
+
+Valid `categoryId` values: `cat-puzzle`, `cat-arcade`, `cat-racing`, `cat-adventure`, `cat-memory`, `cat-strategy`, `cat-sports`, `cat-casual`.
 
 ## 4. Automatic Propagation
 
-Once published, the game immediately populates:
+Saving `defaultGames.ts` automatically populates:
 - **Homepage** (New Games, plus Featured / Trending if flagged)
 - **All Games** (`/games`)
 - **Its Category Page** (`/category/[slug]`)
 - **New Games** (`/new-games`)
 - **Popular Games** (`/popular-games`)
 - **Dedicated Game Detail Page** (`/games/[slug]`)
+- **Sitemap** (`/sitemap.xml` on rebuild)
 
-In local preview mode, unknown `/games/<slug>` URLs resolve cleanly through the dev middleware (`astro.config.mjs`) and Cloudflare Pages fallback (`apps/web/public/_redirects`). When backed by Supabase at build time, `getStaticPaths()` can pre-render every published game into static SEO HTML.
+Run `npm run build` before deploying so every game gets pre-rendered static HTML for SEO.
