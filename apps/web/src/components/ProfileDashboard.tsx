@@ -1,8 +1,10 @@
-import { useState } from 'react';
-import { Clock, Gamepad2, Heart, Lock, LogIn, Trophy, UserRound } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Clock, Gamepad2, Heart, Lock, LogIn, LogOut, Trophy, UserRound } from 'lucide-react';
 import { BUTTON_VARIANTS } from '@arcadex/ui';
 import { INITIAL_ACHIEVEMENTS } from '@arcadex/utilities';
 import { useCatalog } from '@/lib/useCatalog';
+import { isLocalDevMockMode } from '@/lib/supabase';
+import type { MockPlayerSession } from '@/lib/admin/localMockApi';
 import CategoryIcon from './CategoryIcon';
 import EmptyState from './EmptyState';
 import ErrorBoundary from './ErrorBoundary';
@@ -13,6 +15,15 @@ type Tab = 'favorites' | 'recent' | 'achievements';
 export default function ProfileDashboard() {
   const { state, service } = useCatalog();
   const [activeTab, setActiveTab] = useState<Tab>('favorites');
+  const [mockPlayer, setMockPlayer] = useState<MockPlayerSession | null>(null);
+
+  useEffect(() => {
+    if (import.meta.env.DEV && isLocalDevMockMode()) {
+      void import('@/lib/admin/localMockApi').then(({ getMockPlayerSession }) => {
+        setMockPlayer(getMockPlayerSession());
+      });
+    }
+  }, []);
 
   const favorites = service.getFavorites();
   const recent = service.getRecentlyPlayed();
@@ -28,26 +39,49 @@ export default function ProfileDashboard() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-2xl font-bold text-[#F4F5FF]">Guest Player</h1>
+                <h1 className="font-display text-2xl font-bold text-[#F4F5FF]">
+                  {mockPlayer ? mockPlayer.displayName : 'Guest Player'}
+                </h1>
                 <span className="rounded-full border border-[#FFD65A]/30 bg-[#FFD65A]/15 px-2.5 py-0.5 text-xs font-bold text-[#FFD65A]">
-                  Local Session
+                  {mockPlayer ? 'Local Dev Account' : 'Local Session'}
                 </span>
               </div>
               <p className="mt-1 text-sm text-[#A8ACC8]">
-                Play freely right now, or log in to save your favorites and achievements on any
-                device.
+                {mockPlayer
+                  ? `Signed in locally as ${mockPlayer.email}.`
+                  : 'Play freely right now, or log in to save your favorites and achievements on any device.'}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <a href="/login" className={`${BUTTON_VARIANTS.primary} rounded-full`}>
-              <LogIn className="h-4 w-4" />
-              Log In
-            </a>
-            <a href="/signup" className={`${BUTTON_VARIANTS.ghost} rounded-full`}>
-              Create Account
-            </a>
+            {mockPlayer ? (
+              <button
+                type="button"
+                onClick={() => {
+                  if (import.meta.env.DEV) {
+                    void import('@/lib/admin/localMockApi').then(({ signOutMockPlayer }) => {
+                      signOutMockPlayer();
+                    });
+                  }
+                  setMockPlayer(null);
+                }}
+                className={`${BUTTON_VARIANTS.ghost} rounded-full cursor-pointer`}
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
+            ) : (
+              <>
+                <a href="/login" className={`${BUTTON_VARIANTS.primary} rounded-full`}>
+                  <LogIn className="h-4 w-4" />
+                  Log In
+                </a>
+                <a href="/signup" className={`${BUTTON_VARIANTS.ghost} rounded-full`}>
+                  Create Account
+                </a>
+              </>
+            )}
           </div>
         </div>
 

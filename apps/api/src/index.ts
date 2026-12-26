@@ -1,60 +1,32 @@
 /**
  * Arcadex API — Cloudflare Worker
- * Prepares future endpoints for:
- *  - Public catalog reads (/api/health, /api/games, /api/categories)
- *  - Rate limiting preparation (plug Cloudflare Rate Limiting binding or KV)
- *
- * No service-role secrets are hardcoded here. Set SUPABASE_URL and
- * SUPABASE_SERVICE_ROLE_KEY via `wrangler secret put`.
+ * Routes:
+ *  - /api/health
+ *  - /api/admin/auth/*, /api/admin/games/*, /api/admin/categories/*, /api/admin/users/*
+ *  - /api/admin/ads/*, /api/admin/analytics/*, /api/admin/leaderboards/*, /api/admin/challenges/*
+ *  - /api/admin/cms/*, /api/admin/seo, /api/admin/settings, /api/admin/roles/*, /api/admin/admins/*, /api/admin/audit-logs
+ *  - /api/public/*, /api/games, /api/categories, /play/*
  */
 
-export interface Env {
-  ENVIRONMENT: string;
-  ALLOWED_ORIGINS?: string;
-  SUPABASE_URL?: string;
-  SUPABASE_SERVICE_ROLE_KEY?: string;
-  GAME_ASSETS?: R2Bucket;
-}
+import type { Env } from './types';
+import {
+  buildRequestMeta,
+  errorResponse,
+  getCorsHeaders,
+  jsonResponse,
+  log,
+} from './lib/http';
+import { isSupabaseAdminConfigured, SupabaseHttpError } from './lib/supabaseAdmin';
+import { handleAuthRoutes } from './routes/auth';
+import { handleGameRoutes } from './routes/games';
+import { handleCategoryRoutes } from './routes/categories';
+import { handleUserRoutes } from './routes/users';
+import { handleAdsRoutes } from './routes/ads';
+import { handleAnalyticsRoutes } from './routes/analytics';
+import { handleOperationsRoutes } from './routes/operations';
+import { handlePublicRoutes } from './routes/public';
 
-const DEFAULT_HEADERS = {
-  'Content-Type': 'application/json; charset=utf-8',
-  'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-};
-
-function log(level: 'info' | 'warn' | 'error', event: string, meta: Record<string, unknown> = {}) {
-  console.log(JSON.stringify({ ts: new Date().toISOString(), level, event, ...meta }));
-}
-
-function getCorsHeaders(request: Request, env: Env): Record<string, string> {
-  const origin = request.headers.get('Origin') ?? '';
-  const allowed = (env.ALLOWED_ORIGINS ?? '')
-    .split(',')
-    .map((o) => o.trim())
-    .filter(Boolean);
-
-  if (origin && allowed.includes(origin)) {
-    return {
-      'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      Vary: 'Origin',
-    };
-  }
-
-  return {};
-}
-
-function jsonResponse(
-  body: unknown,
-  status: number,
-  corsHeaders: Record<string, string>,
-): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...DEFAULT_HEADERS, ...corsHeaders },
-  });
-}
+export type { Env };
 
 export default {
   async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
@@ -65,17 +37,17 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
 
-    const requestId = crypto.randomUUID();
+    const meta = await buildRequestMeta(request);
 
     try {
       if (url.pathname === '/api/health' && request.method === 'GET') {
-        log('info', 'health_check', { requestId, path: url.pathname });
+        log('info', 'health_check', { requestId: meta.requestId, path: url.pathname });
         return jsonResponse(
           {
             status: 'ok',
             service: 'arcadex-api',
             environment: env.ENVIRONMENT,
-            supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
+            supabaseConfigured: isSupabaseAdminConfigured(env),
             r2Bound: Boolean(env.GAME_ASSETS),
             timestamp: new Date().toISOString(),
           },
@@ -84,36 +56,40 @@ export default {
         );
       }
 
-      if (url.pathname === '/api/games' && request.method === 'GET') {
-        return jsonResponse(
-          {
-            games: [],
-            total: 0,
-            source: env.SUPABASE_URL ? 'supabase-pending-wiring' : 'empty-mvp-foundation',
-          },
-          200,
-          cors,
-        );
+      const handlers = [
+        handleAuthRoutes,
+        handleGameRoutes,
+        handleCategoryRoutes,
+        handleUserRoutes,
+        handleAdsRoutes,
+        handleAnalyticsRoutes,
+        handleOperationsRoutes,
+        handlePublicRoutes,
+      ];
+
+      for (const handler of handlers) {
+        const res = await handler(request, env, meta, cors, url.pathname);
+        if (res) return res;
       }
 
-      if (url.pathname === '/api/categories' && request.method === 'GET') {
-        return jsonResponse(
-          {
-            categories: [],
-            note: 'Connect SUPABASE_URL to serve live PostgreSQL categories from Worker API.',
-          },
-          200,
-          cors,
-        );
-      }
-
-      return jsonResponse({ error: 'Not Found', path: url.pathname }, 404, cors);
+      return errorResponse(`Not Found: ${url.pathname}`, 404, cors, 'NOT_FOUND');
     } catch (err) {
+      if (err instanceof SupabaseHttpError) {
+        log('warn', 'supabase_http_error', {
+          requestId: meta.requestId,
+          status: err.status,
+          message: err.message,
+        });
+        return errorResponse(err.message, err.status >= 400 && err.status < 600 ? err.status : 502, cors, 'UPSTREAM_ERROR');
+      }
+
       log('error', 'unhandled_worker_error', {
-        requestId,
+        requestId: meta.requestId,
         message: err instanceof Error ? err.message : 'Unknown error',
       });
-      return jsonResponse({ error: 'Internal Server Error', requestId }, 500, cors);
+      return errorResponse('Internal Server Error', 500, cors, 'INTERNAL_ERROR', {
+        requestId: meta.requestId,
+      });
     }
   },
 } satisfies ExportedHandler<Env>;

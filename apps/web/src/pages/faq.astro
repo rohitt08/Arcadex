@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Frequently Asked Questions - Arcadex"
+  description="Answers to common questions about playing HTML5 browser games on Arcadex."
+>
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <Breadcrumbs items={[{ label: 'FAQ' }]} />
+    <div class="ax-card p-7 sm:p-10 space-y-5">
+      <h1 class="font-display text-3xl font-bold text-[#F4F5FF] sm:text-4xl">
+        Frequently Asked Questions
+      </h1>
+      <div class="space-y-4 text-sm leading-relaxed text-[#A8ACC8]">
+        <div>
+          <h2 class="font-display text-base font-bold text-[#F4F5FF]">Do I need to download anything?</h2>
+          <p class="mt-1">No. Every game on Arcadex runs directly in your browser inside a sandboxed HTML5 frame.</p>
+        </div>
+        <div>
+          <h2 class="font-display text-base font-bold text-[#F4F5FF]">Can I play as a guest?</h2>
+          <p class="mt-1">Yes. Guest play is supported across public titles, while signing in syncs scores and favourites across devices.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

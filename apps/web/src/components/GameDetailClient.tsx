@@ -22,7 +22,7 @@ interface GameDetailClientProps {
 }
 
 export default function GameDetailClient({ initialSlug }: GameDetailClientProps) {
-  const { state, ready, service } = useCatalog();
+  const { state, extras, ready, service, apiBase } = useCatalog();
   const [slug, setSlug] = useState(initialSlug ?? '');
   const [copied, setCopied] = useState(false);
 
@@ -32,6 +32,19 @@ export default function GameDetailClient({ initialSlug }: GameDetailClientProps)
     setSlug(parts[1] ?? '');
   }, [initialSlug]);
 
+  const game = slug
+    ? state.games.find((g) => g.slug === slug && g.status === 'published')
+    : undefined;
+
+  useEffect(() => {
+    if (!game || typeof document === 'undefined') return;
+    document.title = game.seoTitle || `${game.title} - Arcadex`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && (game.metaDescription || game.shortDescription)) {
+      metaDesc.setAttribute('content', game.metaDescription || game.shortDescription);
+    }
+  }, [game]);
+
   if (!ready) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6">
@@ -39,10 +52,6 @@ export default function GameDetailClient({ initialSlug }: GameDetailClientProps)
       </div>
     );
   }
-
-  const game = slug
-    ? state.games.find((g) => g.slug === slug && g.status === 'published')
-    : undefined;
 
   if (!game) {
     return (
@@ -63,6 +72,8 @@ export default function GameDetailClient({ initialSlug }: GameDetailClientProps)
   const category = state.categories.find((c) => c.id === game.categoryId);
   const isFav = state.favorites.includes(game.id);
   const related = service.getRelatedGames(game, 5);
+  const gameAdOverride = extras.ads.byGame.find((a) => a.gameId === game.id);
+  const effectiveAdConfig = gameAdOverride ?? extras.ads.global;
 
   const handleShare = async () => {
     const shareUrl = window.location.href;
@@ -83,10 +94,15 @@ export default function GameDetailClient({ initialSlug }: GameDetailClientProps)
     <ErrorBoundary fallbackTitle="Game page could not render">
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
         <GamePlayer
+          gameId={game.id}
           title={game.title}
           gameUrl={game.gameUrl}
           thumbnail={game.thumbnail}
           orientation={game.orientation}
+          allowFullscreen={game.allowFullscreen ?? true}
+          adsEnabled={game.adsEnabled ?? true}
+          adConfig={effectiveAdConfig}
+          apiBase={apiBase}
           onStartPlay={() => service.recordPlay(game.id)}
         />
 

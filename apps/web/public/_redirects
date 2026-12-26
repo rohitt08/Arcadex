@@ -1,3 +1,5 @@
-# Cloudflare Pages fallback for dynamic game detail slugs
+# Cloudflare Pages fallback for dynamic game slugs, dynamic categories, and admin SPA routes
 # Existing static routes (/games, /games/index.html, etc.) take precedence automatically.
-/games/*  /games/template/index.html  200
+/games/*     /games/template/index.html     200
+/category/*  /category/template/index.html  200
+/admin/*     /admin/index.html              200

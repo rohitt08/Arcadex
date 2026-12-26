@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, KeyRound, Mail, UserRound } from 'lucide-react';
 import { BUTTON_VARIANTS } from '@arcadex/ui';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, isLocalDevMockMode } from '@/lib/supabase';
 import BrandLogo from './BrandLogo';
 
 interface AuthFormProps {
@@ -26,6 +26,20 @@ export default function AuthForm({ mode }: AuthFormProps) {
     e.preventDefault();
     setError(null);
     setSuccess(null);
+
+    if (import.meta.env.DEV && isLocalDevMockMode() && mode === 'login') {
+      setLoading(true);
+      try {
+        const { signInMockPlayer } = await import('@/lib/admin/localMockApi');
+        signInMockPlayer(email, password);
+        window.location.href = '/profile';
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
 
     const supabase = getSupabaseClient();
     if (!supabase) {

@@ -1,8 +1,17 @@
-import type { Category, Game, PlatformCatalogState } from '@arcadex/types';
+import type {
+  AdConfiguration,
+  Category,
+  DailyChallenge,
+  Game,
+  HomepageSection,
+  PlatformCatalogState,
+  SiteSettings,
+} from '@arcadex/types';
 import { DEFAULT_CATEGORIES } from './defaultCategories';
 import { DEFAULT_GAMES } from './defaultGames';
 
 const PLAYER_STORAGE_KEY = 'arcadex.player.v1';
+const VISITOR_STORAGE_KEY = 'arcadex.visitor.v1';
 const CHANGE_EVENT = 'arcadex:catalog-changed';
 
 export type GameSortOption = 'newest' | 'popular' | 'title';
@@ -16,11 +25,33 @@ export interface GameQueryOptions {
   trendingOnly?: boolean;
 }
 
+export interface RemotePlatformExtras {
+  hydrated: boolean;
+  sections: HomepageSection[];
+  settings: SiteSettings | null;
+  challenges: Array<DailyChallenge & { games?: { title: string; slug: string; thumbnail_url: string } }>;
+  ads: {
+    global: AdConfiguration | null;
+    byGame: AdConfiguration[];
+  };
+}
+
 interface StoredPlayerData {
   favorites: string[];
   recentlyPlayed: Array<{ gameId: string; playedAt: string }>;
   localPlayCounts: Record<string, number>;
 }
+
+let remoteGames: Game[] | null = null;
+let remoteCategories: Category[] | null = null;
+let remoteExtras: RemotePlatformExtras = {
+  hydrated: false,
+  sections: [],
+  settings: null,
+  challenges: [],
+  ads: { global: null, byGame: [] },
+};
+let bootstrapPromise: Promise<void> | null = null;
 
 function loadPlayerData(): StoredPlayerData {
   if (typeof window === 'undefined') {
@@ -53,19 +84,77 @@ function savePlayerData(data: StoredPlayerData): void {
   }
 }
 
+export function getOrCreateVisitorId(): { visitorId: string; isReturning: boolean } {
+  if (typeof window === 'undefined') return { visitorId: 'ssr', isReturning: false };
+  try {
+    const existing = window.localStorage.getItem(VISITOR_STORAGE_KEY);
+    if (existing) return { visitorId: existing, isReturning: true };
+    const created = `v_${crypto.randomUUID()}`;
+    window.localStorage.setItem(VISITOR_STORAGE_KEY, created);
+    return { visitorId: created, isReturning: false };
+  } catch {
+    return { visitorId: `v_ephemeral`, isReturning: false };
+  }
+}
+
 /**
  * Centralized catalog & player preference service.
- * Games and categories come directly from packages/utilities/src/defaultGames.ts
- * and defaultCategories.ts (ready to swap for Supabase queries later).
- * Player favourites, recently played, and local play counts persist in localStorage.
+ * Hydrates live published games, categories, CMS sections, challenges, ads, and
+ * site settings from the Worker API when configured, falling back gracefully to
+ * local defaults + localStorage.
  */
 export const catalogService = {
   changeEventName: CHANGE_EVENT,
 
+  async hydrateFromApi(apiBaseUrl: string): Promise<void> {
+    if (typeof window === 'undefined') return;
+    if (bootstrapPromise) return bootstrapPromise;
+
+    bootstrapPromise = (async () => {
+      try {
+        const res = await fetch(`${apiBaseUrl.replace(/\/+$/, '')}/api/public/bootstrap`);
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          configured?: boolean;
+          games?: Game[];
+          categories?: Category[];
+          sections?: HomepageSection[];
+          settings?: SiteSettings | null;
+          challenges?: RemotePlatformExtras['challenges'];
+          ads?: RemotePlatformExtras['ads'];
+        };
+        if (data.configured) {
+          remoteGames = Array.isArray(data.games) ? data.games : [];
+          remoteCategories =
+            Array.isArray(data.categories) && data.categories.length > 0 ? data.categories : null;
+          remoteExtras = {
+            hydrated: true,
+            sections: data.sections ?? [],
+            settings: data.settings ?? null,
+            challenges: data.challenges ?? [],
+            ads: data.ads ?? { global: null, byGame: [] },
+          };
+          window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+        }
+      } catch {
+        // Offline / API unconfigured fallback: keep defaults silently
+      }
+    })();
+
+    return bootstrapPromise;
+  },
+
+  getExtras(): RemotePlatformExtras {
+    return remoteExtras;
+  },
+
   getState(): PlatformCatalogState {
     const player = loadPlayerData();
     const favSet = new Set(player.favorites);
-    const games = DEFAULT_GAMES.map((game) => ({
+    const sourceGames = remoteGames ?? DEFAULT_GAMES;
+    const sourceCategories = remoteCategories ?? DEFAULT_CATEGORIES;
+
+    const games = sourceGames.map((game) => ({
       ...game,
       playCount: game.playCount + (player.localPlayCounts[game.id] ?? 0),
       favoriteCount: game.favoriteCount + (favSet.has(game.id) ? 1 : 0),
@@ -73,7 +162,7 @@ export const catalogService = {
 
     return {
       games,
-      categories: DEFAULT_CATEGORIES.map((c) => ({ ...c })),
+      categories: sourceCategories.map((c) => ({ ...c })),
       favorites: player.favorites,
       recentlyPlayed: player.recentlyPlayed,
     };

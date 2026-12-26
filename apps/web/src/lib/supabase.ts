@@ -7,6 +7,16 @@ export const isSupabaseConfigured = Boolean(
   supabaseUrl && supabaseAnonKey && supabaseUrl.startsWith('http'),
 );
 
+/**
+ * True only in local `astro dev` on localhost when Supabase env vars are absent.
+ */
+export function isLocalDevMockMode(): boolean {
+  if (!import.meta.env.DEV || isSupabaseConfigured) return false;
+  if (typeof window === 'undefined') return true;
+  const { hostname } = window.location;
+  return hostname === 'localhost' || hostname === '127.0.0.1';
+}
+
 let cachedClient: SupabaseClient | null = null;
 
 /**

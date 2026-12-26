@@ -4,26 +4,59 @@ import tailwindcss from '@tailwindcss/vite';
 
 const siteUrl = process.env.PUBLIC_SITE_URL || 'https://arcadex.example.com';
 
+const STATIC_CATEGORY_SLUGS = new Set([
+  'puzzle',
+  'arcade',
+  'racing',
+  'adventure',
+  'memory',
+  'strategy',
+  'sports',
+  'casual',
+]);
+
 /**
- * Dev-only middleware so any /games/<slug> route resolves cleanly to the
- * reusable /games/template/ page during `astro dev`.
- * On Cloudflare Pages, public/_redirects provides the equivalent rule.
+ * Dev-only middleware so /games/<slug>, dynamic /category/<slug>, and /admin/*
+ * resolve cleanly during `astro dev`, mirroring public/_redirects on Cloudflare Pages.
  */
-function gameSlugFallbackPlugin() {
+function spaFallbackPlugin() {
   return {
-    name: 'arcadex-game-slug-fallback',
+    name: 'arcadex-spa-fallback',
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        const url = req.url?.split('?')[0] ?? '';
+        const rawUrl = req.url ?? '';
+        const url = rawUrl.split('?')[0] ?? '';
+        const query = rawUrl.includes('?') ? '?' + rawUrl.split('?')[1] : '';
+
         const isGameDetail =
           url.startsWith('/games/') &&
           url !== '/games/' &&
           !url.startsWith('/games/template') &&
           !url.includes('.');
+
         if (isGameDetail) {
-          const query = req.url?.includes('?') ? '?' + req.url.split('?')[1] : '';
           req.url = `/games/template/${query}`;
+          return next();
         }
+
+        if (
+          url.startsWith('/category/') &&
+          url !== '/category/' &&
+          !url.startsWith('/category/template') &&
+          !url.includes('.')
+        ) {
+          const slug = url.replace(/^\/category\//, '').replace(/\/+$/, '');
+          if (slug && !STATIC_CATEGORY_SLUGS.has(slug)) {
+            req.url = `/category/template/${query}`;
+            return next();
+          }
+        }
+
+        if ((url === '/admin' || url.startsWith('/admin/')) && !url.includes('.')) {
+          req.url = `/admin/${query}`;
+          return next();
+        }
+
         next();
       });
     },
@@ -35,7 +68,7 @@ export default defineConfig({
   output: 'static',
   integrations: [react()],
   vite: {
-    plugins: [tailwindcss(), gameSlugFallbackPlugin()],
+    plugins: [tailwindcss(), spaFallbackPlugin()],
     server: {
       fs: {
         allow: ['../..'],

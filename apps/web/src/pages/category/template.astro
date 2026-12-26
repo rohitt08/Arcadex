@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CategoryDetailClient from '@/components/CategoryDetailClient';
+---
+
+<BaseLayout
+  title="Category Games - Arcadex"
+  description="Browse HTML5 browser games by category on Arcadex."
+>
+  <CategoryDetailClient client:load />
+</BaseLayout>

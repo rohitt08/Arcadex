@@ -13,5 +13,9 @@
     "@cloudflare/workers-types": "^4.20250214.0",
     "typescript": "^5.7.0",
     "wrangler": "^3.109.0"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "zod": "^3.25.76"
   }
 }

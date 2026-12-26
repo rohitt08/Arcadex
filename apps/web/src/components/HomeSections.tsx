@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   Sparkles,
   Star,
+  Trophy,
 } from 'lucide-react';
 import { BUTTON_VARIANTS } from '@arcadex/ui';
 import { useCatalog } from '@/lib/useCatalog';
@@ -58,7 +59,7 @@ function ShelfHeader({
 }
 
 export default function HomeSections() {
-  const { state, service } = useCatalog();
+  const { state, extras, service } = useCatalog();
   const categories = [...state.categories].sort((a, b) => a.sortOrder - b.sortOrder);
   const published = state.games.filter((g) => g.status === 'published');
   const featured = published.filter((g) => g.isFeatured).slice(0, 5);
@@ -72,6 +73,13 @@ export default function HomeSections() {
     .slice(0, 5);
   const recentlyPlayed = service.getRecentlyPlayed().slice(0, 4);
 
+  const heroSection = extras.sections.find((s) => s.sectionType === 'hero');
+  const heroTitle = heroSection?.title || 'Welcome to Arcadex';
+  const heroSubtitle =
+    heroSection?.subtitle ||
+    'Tap in, play free, no downloads. New favorites waiting around every corner.';
+  const activeChallenge = extras.challenges[0];
+
   const countByCategory = new Map<string, number>();
   for (const g of published) {
     countByCategory.set(g.categoryId, (countByCategory.get(g.categoryId) ?? 0) + 1);
@@ -82,28 +90,55 @@ export default function HomeSections() {
       <ErrorBoundary fallbackTitle="Homepage failed to render">
         <div className="mx-auto max-w-[1440px] space-y-8 px-4 py-5 sm:px-6 sm:py-6">
           {/* Compact Welcome Strip */}
-          <section className="ax-card ax-hero-glow flex flex-col justify-between gap-4 overflow-hidden px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
-            <div className="flex min-w-0 items-center gap-3.5">
-              <div className="hidden shrink-0 sm:block">
-                <BrandLogo compact />
+          {(!heroSection || heroSection.isEnabled) && (
+            <section className="ax-card ax-hero-glow flex flex-col justify-between gap-4 overflow-hidden px-5 py-4 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="hidden shrink-0 sm:block">
+                  <BrandLogo compact />
+                </div>
+                <div className="min-w-0">
+                  <h1 className="font-display text-2xl font-bold tracking-tight text-[#F4F5FF] sm:text-3xl">
+                    {heroTitle}
+                  </h1>
+                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#B8BCD6] sm:text-sm">
+                    {heroSubtitle}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <h1 className="font-display text-2xl font-bold tracking-tight text-[#F4F5FF] sm:text-3xl">
-                  Welcome to <span className="text-[#9E86FF]">Arcadex</span>
-                </h1>
-                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#B8BCD6] sm:text-sm">
-                  Tap in, play free, no downloads. New favorites waiting around every corner.
-                </p>
-              </div>
-            </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-              <a href="/games" className={`${BUTTON_VARIANTS.primary} rounded-full py-2 text-xs sm:text-sm`}>
-                <Gamepad2 className="h-4 w-4" />
-                All Games
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <a href="/games" className={`${BUTTON_VARIANTS.primary} rounded-full py-2 text-xs sm:text-sm`}>
+                  <Gamepad2 className="h-4 w-4" />
+                  All Games
+                </a>
+              </div>
+            </section>
+          )}
+
+          {/* Active Daily Challenge Spotlight (when published in Admin Panel) */}
+          {activeChallenge && activeChallenge.games?.slug && (
+            <section className="ax-card flex flex-wrap items-center justify-between gap-4 border-[#FFD65A]/30 px-5 py-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFD65A]/15 text-[#FFD65A]">
+                  <Trophy className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFD65A]">
+                    Daily Challenge · {activeChallenge.rewardLabel}
+                  </p>
+                  <h2 className="font-display text-base font-bold text-[#F4F5FF]">
+                    {activeChallenge.title} — {activeChallenge.games.title}
+                  </h2>
+                </div>
+              </div>
+              <a
+                href={`/games/${activeChallenge.games.slug}`}
+                className={`${BUTTON_VARIANTS.accent} rounded-full py-2 text-xs`}
+              >
+                Play Challenge
               </a>
-            </div>
-          </section>
+            </section>
+          )}
 
           {/* Horizontal Category Pill Bar */}
           <section aria-label="Quick category filter" className="-mx-4 px-4 sm:mx-0 sm:px-0">
